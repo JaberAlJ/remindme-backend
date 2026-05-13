@@ -16,7 +16,7 @@ export const getReminders = async (req, res) => {
 // @route   POST /api/reminders
 // @access  Private
 export const createReminder = async (req, res) => {
-  const { title, description, category, priority, dueDate, recurring } = req.body;
+  const { title, description, category, priority, dueDate, recurring, remindBefore } = req.body;
 
   try {
     const reminder = new Reminder({
@@ -26,6 +26,7 @@ export const createReminder = async (req, res) => {
       priority,
       dueDate,
       recurring,
+      remindBefore,
       createdBy: req.user._id,
     });
 
@@ -54,6 +55,7 @@ export const updateReminder = async (req, res) => {
       reminder.priority = req.body.priority || reminder.priority;
       reminder.status = req.body.status || reminder.status;
       reminder.dueDate = req.body.dueDate || reminder.dueDate;
+      reminder.remindBefore = req.body.remindBefore || reminder.remindBefore;
       reminder.recurring = req.body.recurring || reminder.recurring;
 
       const updatedReminder = await reminder.save();

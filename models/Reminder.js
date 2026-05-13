@@ -32,6 +32,10 @@ const reminderSchema = new mongoose.Schema(
       enum: ["none", "daily", "weekly", "monthly"],
       default: "none",
     },
+    remindBefore: {
+      type: Number,
+      default: 0,
+    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
