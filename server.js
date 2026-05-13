@@ -4,12 +4,16 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import reminderRoutes from "./routes/reminderRoutes.js";
+import startReminderScheduler from "./utils/reminderScheduler.js";
 
 // Load env vars
 dotenv.config();
 
 // Connect to database
 connectDB();
+
+// Start the background scheduler
+startReminderScheduler();
 
 const app = express();
 

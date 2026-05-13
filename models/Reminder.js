@@ -36,6 +36,13 @@ const reminderSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    emailSent: {
+      type: Boolean,
+      default: false,
+    },
+    lastEmailSentAt: {
+      type: Date,
+    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
