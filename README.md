@@ -47,6 +47,17 @@ EMAIL_USER=your_gmail@gmail.com
 EMAIL_PASS=your_gmail_app_password
 ```
 
+- Create a [MongoDB](https://www.mongodb.com/) account and get a connection string.
+- Generate a `JWT_SECRET` for your jwt tokens. Run this command in the terminal:
+
+```bash
+openssl rand -hex 64
+```
+
+copy the result into the `JWT_SECRET` variable in the `.env` file.
+
+- Create a [Gmail App Password](https://myaccount.google.com/apppasswords) for your gmail account.
+
 ## App Flow
 
 1. **Request**: Frontend sends a request (like "Create Reminder").
