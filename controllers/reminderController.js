@@ -5,7 +5,7 @@ import Reminder from "../models/Reminder.js";
 // @access  Private
 export const getReminders = async (req, res) => {
   try {
-    const reminders = await Reminder.find({ createdBy: req.user._id }).sort({ dueDate: 1 });
+    const reminders = await Reminder.find({ createdBy: req.user._id }).sort({ dueDate: -1 });
     res.json(reminders);
   } catch (error) {
     res.status(500).json({ message: error.message });
